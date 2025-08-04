@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundamentos de Machine Learning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#5D5CDE',
+                        'primary-dark': '#4B4BC8'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .code-block {
+            background: #0d1117;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        .example-box {
+            border-left: 4px solid #5D5CDE;
+            background: rgba(93, 92, 222, 0.05);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .dark .example-box {
+            background: rgba(93, 92, 222, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- Header -->
+    <header class="bg-primary text-white py-6 shadow-lg">
+        <div class="container mx-auto px-4">
+            <h1 class="text-3xl md:text-4xl font-bold text-center">
+                Fundamentos de Machine Learning
+            </h1>
+            <p class="text-center text-lg mt-2 opacity-90">
+                Scikit-Learn y PyTorch
+            </p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-gray-100 dark:bg-gray-800 py-4 sticky top-0 z-50 shadow">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap gap-4 justify-center">
+                <button onclick="showSection('conceptos')" class="nav-btn px-4 py-2 rounded-lg bg-primary text-white hover:bg-primary-dark transition-colors">
+                    Conceptos
+                </button>
+                <button onclick="showSection('herramientas')" class="nav-btn px-4 py-2 rounded-lg bg-gray-600 text-white hover:bg-gray-700 transition-colors">
+                    Herramientas
+                </button>
+                <button onclick="showSection('aplicaciones')" class="nav-btn px-4 py-2 rounded-lg bg-gray-600 text-white hover:bg-gray-700 transition-colors">
+                    Aplicaciones
+                </button>
+                <button onclick="showSection('tipos')" class="nav-btn px-4 py-2 rounded-lg bg-gray-600 text-white hover:bg-gray-700 transition-colors">
+                    Tipos de Aprendizaje
+                </button>
+                <button onclick="showSection('redes')" class="nav-btn px-4 py-2 rounded-lg bg-gray-600 text-white hover:bg-gray-700 transition-colors">
+                    Redes Neuronales
+                </button>
+                <button onclick="showSection('practica')" class="nav-btn px-4 py-2 rounded-lg bg-gray-600 text-white hover:bg-gray-700 transition-colors">
+                    Práctica
+                </button>
+                <button onclick="showSection('caso')" class="nav-btn px-4 py-2 rounded-lg bg-gray-600 text-white hover:bg-gray-700 transition-colors">
+                    Caso Práctico
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        
+        <!-- Conceptos de Machine Learning -->
+        <section id="conceptos" class="section">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 mb-8">
+                <h2 class="text-3xl font-bold mb-6 text-primary">Conceptos de Machine Learning</h2>
+                
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3">¿Qué es Machine Learning?</h3>
+                        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+                            Machine Learning (Aprendizaje Automático) es una rama de la inteligencia artificial que permite a las máquinas 
+                            aprender y mejorar automáticamente a partir de la experiencia sin ser programadas explícitamente para cada tarea específica.
+                        </p>
+                        
+                        <div class="example-box">
+                            <h4 class="font-semibold mb-2">📖 Ejemplo Básico:</h4>
+                            <p class="text-sm">
+                                Imagina que quieres enseñar a una computadora a reconocer si un email es spam o no. 
+                                En lugar de programar reglas específicas, le muestras miles de emails etiquetados como "spam" o "no spam". 
+                                La máquina aprende patrones y puede clasificar nuevos emails automáticamente.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3">Características Principales</h3>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                            <li><strong>Aprendizaje automático:</strong> Mejora con más datos</li>
+                            <li><strong>Detección de patrones:</strong> Encuentra relaciones complejas en los datos</li>
+                            <li><strong>Predicción:</strong> Hace predicciones sobre datos nuevos</li>
+                            <li><strong>Adaptabilidad:</strong> Se ajusta a nuevas situaciones</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3">Ejercicio Resuelto 1</h3>
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                            <p class="font-medium mb-2">Pregunta: ¿Cuál es la diferencia entre programación tradicional y Machine Learning?</p>
+                            <div class="bg-green-50 dark:bg-green-900/30 p-3 rounded border-l-4 border-green-500">
+                                <p class="text-sm"><strong>Respuesta:</strong></p>
+                                <p class="text-sm mt-2">
+                                    <strong>Programación tradicional:</strong> El programador escribe reglas específicas (if-then) para resolver un problema.<br>
+                                    <strong>Machine Learning:</strong> Se proporcionan datos de ejemplo y el algoritmo aprende las reglas automáticamente.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Herramientas -->
+        <section id="herramientas" class="section hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 mb-8">
+                <h2 class="text-3xl font-bold mb-6 text-primary">Scikit-Learn y PyTorch</h2>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="border dark:border-gray-600 rounded-lg p-4">
+                        <h3 class="text-xl font-semibold mb-3 text-blue-600">Scikit-Learn</h3>
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">
+                            Scikit-Learn es una librería de Python que proporciona herramientas simples y eficientes 
+                            para análisis de datos y machine learning.
+                        </p>
+                        
+                        <h4 class="font-semibold mb-2">Características:</h4>
+                        <ul class="list-disc list-inside text-sm space-y-1 mb-4">
+                            <li>Fácil de usar y aprender</li>
+                            <li>Algoritmos clásicos de ML</li>
+                            <li>Excelente documentación</li>
+                            <li>Integración con NumPy y Pandas</li>
+                        </ul>
+
+                        <div class="code-block">
+                            <pre><code class="language-python"># Ejemplo básico con Scikit-Learn
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+
+# Crear modelo
+modelo = LinearRegression()
+
+# Entrenar modelo
+modelo.fit(X_train, y_train)
+
+# Hacer predicciones
+predicciones = modelo.predict(X_test)</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="border dark:border-gray-600 rounded-lg p-4">
+                        <h3 class="text-xl font-semibold mb-3 text-orange-600">PyTorch</h3>
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">
+                            PyTorch es una librería de aprendizaje profundo que proporciona flexibilidad 
+                            y velocidad para investigación y desarrollo de redes neuronales.
+                        </p>
+                        
+                        <h4 class="font-semibold mb-2">Características:</h4>
+                        <ul class="list-disc list-inside text-sm space-y-1 mb-4">
+                            <li>Gráficos computacionales dinámicos</li>
+                            <li>Ideal para deep learning</li>
+                            <li>Soporte para GPU</li>
+                            <li>Investigación avanzada</li>
+                        </ul>
+
+                        <div class="code-block">
+                            <pre><code class="language-python"># Ejemplo básico con PyTorch
+import torch
+import torch.nn as nn
+
+# Definir red neuronal
+class MiRed(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.linear = nn.Linear(10, 1)
+    
+    def forward(self, x):
+        return self.linear(x)</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6">
+                    <h3 class="text-xl font-semibold mb-3">Ejercicio Resuelto 2</h3>
+                    <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                        <p class="font-medium mb-2">Pregunta: ¿Cuándo usar Scikit-Learn vs PyTorch?</p>
+                        <div class="bg-green-50 dark:bg-green-900/30 p-3 rounded border-l-4 border-green-500">
+                            <p class="text-sm"><strong>Respuesta:</strong></p>
+                            <p class="text-sm mt-2">
+                                <strong>Usa Scikit-Learn cuando:</strong> Necesites algoritmos clásicos (regresión, SVM, árboles), datos tabulares, o proyectos simples.<br>
+                                <strong>Usa PyTorch cuando:</strong> Trabajes con redes neuronales profundas, imágenes, texto, o necesites más flexibilidad y control.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Aplicaciones -->
+        <section id="aplicaciones" class="section hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 mb-8">
+                <h2 class="text-3xl font-bold mb-6 text-primary">Principales Aplicaciones</h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/30 dark:to-blue-800/30 p-4 rounded-lg">
+                        <h3 class="text-lg font-semibold mb-2 text-blue-800 dark:text-blue-300">🖼️ Visión por Computadora</h3>
+                        <ul class="text-sm space-y-1">
+                            <li>• Reconocimiento facial</li>
+                            <li>• Detección de objetos</li>
+                            <li>• Análisis médico de imágenes</li>
+                            <li>• Vehículos autónomos</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/30 dark:to-green-800/30 p-4 rounded-lg">
+                        <h3 class="text-lg font-semibold mb-2 text-green-800 dark:text-green-300">💬 Procesamiento de Lenguaje Natural</h3>
+                        <ul class="text-sm space-y-1">
+                            <li>• Chatbots y asistentes virtuales</li>
+                            <li>• Traducción automática</li>
+                            <li>• Análisis de sentimientos</li>
+                            <li>• Resumen de textos</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/30 dark:to-purple-800/30 p-4 rounded-lg">
+                        <h3 class="text-lg font-semibold mb-2 text-purple-800 dark:text-purple-300">📊 Análisis Predictivo</h3>
+                        <ul class="text-sm space-y-1">
+                            <li>• Predicción de ventas</li>
+                            <li>• Análisis financiero</li>
+                            <li>• Pronóstico del clima</li>
+                            <li>• Mantenimiento predictivo</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-red-50 to-red-100 dark:from-red-900/30 dark:to-red-800/30 p-4 rounded-lg">
+                        <h3 class="text-lg font-semibold mb-2 text-red-800 dark:text-red-300">🏥 Salud y Medicina</h3>
+                        <ul class="text-sm space-y-1">
+                            <li>• Diagnóstico por imágenes</li>
+                            <li>• Descubrimiento de fármacos</li>
+                            <li>• Análisis genómico</li>
+                            <li>• Monitoreo de pacientes</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 dark:from-yellow-900/30 dark:to-yellow-800/30 p-4 rounded-lg">
+                        <h3 class="text-lg font-semibold mb-2 text-yellow-800 dark:text-yellow-300">🛒 E-commerce</h3>
+                        <ul class="text-sm space-y-1">
+                            <li>• Sistemas de recomendación</li>
+                            <li>• Detección de fraude</li>
+                            <li>• Optimización de precios</li>
+                            <li>• Análisis de comportamiento</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 dark:from-indigo-900/30 dark:to-indigo-800/30 p-4 rounded-lg">
+                        <h3 class="text-lg font-semibold mb-2 text-indigo-800 dark:text-indigo-300">🎮 Entretenimiento</h3>
+                        <ul class="text-sm space-y-1">
+                            <li>• Recomendación de contenido</li>
+                            <li>• Generación de música</li>
+                            <li>• IA en videojuegos</li>
+                            <li>• Efectos especiales</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-6">
+                    <h3 class="text-xl font-semibold mb-3">Ejercicio Resuelto 3</h3>
+                    <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                        <p class="font-medium mb-2">Pregunta: Da un ejemplo específico de cómo Netflix usa Machine Learning</p>
+                        <div class="bg-green-50 dark:bg-green-900/30 p-3 rounded border-l-4 border-green-500">
+                            <p class="text-sm"><strong>Respuesta:</strong></p>
+                            <p class="text-sm mt-2">
+                                Netflix usa ML para su sistema de recomendaciones. Analiza tu historial de visualización, 
+                                el tiempo que pasas viendo diferentes géneros, las calificaciones que das, e incluso en qué 
+                                momento pausas o abandonas una serie. Con estos datos, predice qué contenido te gustará y 
+                                personaliza la interfaz mostrando diferentes portadas según tus preferencias.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tipos de Aprendizaje -->
+        <section id="tipos" class="section hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 mb-8">
+                <h2 class="text-3xl font-bold mb-6 text-primary">Tipos de Aprendizaje</h2>
+                
+                <div class="space-y-6">
+                    <div class="border-l-4 border-blue-500 pl-4">
+                        <h3 class="text-xl font-semibold mb-3 text-blue-600">Aprendizaje Supervisado</h3>
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">
+                            El algoritmo aprende usando datos de entrenamiento que incluyen tanto las entradas como las salidas esperadas (etiquetas).
+                        </p>
+                        
+                        <div class="example-box">
+                            <h4 class="font-semibold mb-2">📖 Ejemplo:</h4>
+                            <p class="text-sm mb-2">
+                                Predecir el precio de una casa basándose en características como tamaño, ubicación, número de habitaciones.
+                            </p>
+                            <div class="bg-gray-100 dark:bg-gray-600 p-2 rounded text-xs">
+                                <strong>Datos de entrenamiento:</strong><br>
+                                Casa 1: 100m², Centro, 3 hab. → $200,000<br>
+                                Casa 2: 80m², Periferia, 2 hab. → $150,000<br>
+                                Casa 3: 120m², Centro, 4 hab. → $250,000
+                            </div>
+                        </div>
+
+                        <h4 class="font-semibold mb-2">Tipos principales:</h4>
+                        <ul class="list-disc list-inside text-sm space-y-1">
+                            <li><strong>Clasificación:</strong> Predice categorías (spam/no spam, gato/perro)</li>
+                            <li><strong>Regresión:</strong> Predice valores numéricos (precio, temperatura)</li>
+                        </ul>
+                    </div>
+
+                    <div class="border-l-4 border-green-500 pl-4">
+                        <h3 class="text-xl font-semibold mb-3 text-green-600">Aprendizaje No Supervisado</h3>
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">
+                            El algoritmo encuentra patrones en datos sin etiquetas, sin saber cuál es la respuesta "correcta".
+                        </p>
+                        
+                        <div class="example-box">
+                            <h4 class="font-semibold mb-2">📖 Ejemplo:</h4>
+                            <p class="text-sm mb-2">
+                                Agrupar clientes por comportamiento de compra sin saber previamente qué grupos existen.
+                            </p>
+                            <div class="bg-gray-100 dark:bg-gray-600 p-2 rounded text-xs">
+                                <strong>El algoritmo descubre:</strong><br>
+                                Grupo 1: Compradores frecuentes de productos premium<br>
+                                Grupo 2: Compradores ocasionales sensibles al precio<br>
+                                Grupo 3: Compradores de productos específicos
+                            </div>
+                        </div>
+
+                        <h4 class="font-semibold mb-2">Tipos principales:</h4>
+                        <ul class="list-disc list-inside text-sm space-y-1">
+                            <li><strong>Clustering:</strong> Agrupa datos similares</li>
+                            <li><strong>Reducción de dimensionalidad:</strong> Simplifica datos complejos</li>
+                            <li><strong>Detección de anomalías:</strong> Encuentra datos inusuales</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3">Ejercicio Resuelto 4</h3>
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                            <p class="font-medium mb-2">Pregunta: Clasifica estos problemas como supervisado o no supervisado:</p>
+                            <ol class="list-decimal list-inside text-sm mb-3">
+                                <li>Detectar si un email es spam</li>
+                                <li>Segmentar clientes por patrones de compra</li>
+                                <li>Predecir la temperatura mañana</li>
+                                <li>Encontrar temas en artículos de noticias</li>
+                            </ol>
+                            <div class="bg-green-50 dark:bg-green-900/30 p-3 rounded border-l-4 border-green-500">
+                                <p class="text-sm"><strong>Respuesta:</strong></p>
+                                <ol class="list-decimal list-inside text-sm mt-2">
+                                    <li><strong>Supervisado</strong> - Clasificación (necesitas emails etiquetados como spam/no spam)</li>
+                                    <li><strong>No supervisado</strong> - Clustering (no sabes qué segmentos existen)</li>
+                                    <li><strong>Supervisado</strong> - Regresión (tienes datos históricos de temperatura)</li>
+                                    <li><strong>No supervisado</strong> - Clustering/topic modeling (no sabes qué temas existen)</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Redes Neuronales -->
+        <section id="redes" class="section hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 mb-8">
+                <h2 class="text-3xl font-bold mb-6 text-primary">Redes Neuronales</h2>
+                
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3">¿Qué son las Redes Neuronales?</h3>
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">
+                            Las redes neuronales son modelos computacionales inspirados en el funcionamiento del cerebro humano. 
+                            Están compuestas por "neuronas artificiales" (nodos) conectadas entre sí que procesan información.
+                        </p>
+
+                        <div class="example-box">
+                            <h4 class="font-semibold mb-2">🧠 Analogía:</h4>
+                            <p class="text-sm">
+                                Como el cerebro humano tiene neuronas conectadas que se activan para procesar información, 
+                                una red neuronal artificial tiene nodos matemáticos que reciben datos, los procesan, y 
+                                pasan el resultado a otros nodos hasta llegar a una conclusión.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="text-lg font-semibold mb-3">Componentes Básicos</h3>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-start">
+                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-2 mt-0.5">1</span>
+                                    <div>
+                                        <strong>Neurona (Nodo):</strong> Unidad básica que recibe, procesa y transmite información
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-2 mt-0.5">2</span>
+                                    <div>
+                                        <strong>Pesos:</strong> Valores que determinan la importancia de cada conexión
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-purple-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-2 mt-0.5">3</span>
+                                    <div>
+                                        <strong>Función de Activación:</strong> Decide si una neurona se "activa" o no
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-2 mt-0.5">4</span>
+                                    <div>
+                                        <strong>Capas:</strong> Grupos de neuronas organizadas en niveles
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold mb-3">Estructura Típica</h3>
+                            <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex items-center">
+                                        <div class="bg-blue-400 rounded px-2 py-1 text-white text-xs mr-2">INPUT</div>
+                                        <span>Capa de Entrada - Recibe los datos</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="bg-green-400 rounded px-2 py-1 text-white text-xs mr-2">HIDDEN</div>
+                                        <span>Capas Ocultas - Procesan información</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="bg-purple-400 rounded px-2 py-1 text-white text-xs mr-2">OUTPUT</div>
+                                        <span>Capa de Salida - Produce el resultado</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3">Ejemplo Simple con PyTorch</h3>
+                        <div class="code-block">
+                            <pre><code class="language-python"># Red neuronal simple para clasificación binaria
+import torch
+import torch.nn as nn
+
+class RedSimple(nn.Module):
+    def __init__(self):
+        super(RedSimple, self).__init__()
+        # Capa de entrada a oculta (4 entradas → 8 neuronas ocultas)
+        self.oculta = nn.Linear(4, 8)
+        # Capa oculta a salida (8 neuronas → 1 salida)
+        self.salida = nn.Linear(8, 1)
+        # Función de activación
+        self.relu = nn.ReLU()
+        self.sigmoid = nn.Sigmoid()
+    
+    def forward(self, x):
+        # Pasar por capa oculta y activar
+        x = self.relu(self.oculta(x))
+        # Pasar por capa de salida y activar
+        x = self.sigmoid(self.salida(x))
+        return x
+
+# Crear la red
+mi_red = RedSimple()
+print(mi_red)</code></pre>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3">Ejercicio Resuelto 5</h3>
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                            <p class="font-medium mb-2">Pregunta: ¿Por qué las redes neuronales necesitan muchos datos para entrenar?</p>
+                            <div class="bg-green-50 dark:bg-green-900/30 p-3 rounded border-l-4 border-green-500">
+                                <p class="text-sm"><strong>Respuesta:</strong></p>
+                                <p class="text-sm mt-2">
+                                    Las redes neuronales tienen muchos parámetros (pesos) que necesitan ajustarse. Por ejemplo, 
+                                    una red simple puede tener miles o millones de pesos. Para ajustar correctamente todos estos 
+                                    parámetros y evitar el sobreajuste (memorizar en lugar de aprender), necesitan ver muchos 
+                                    ejemplos diferentes durante el entrenamiento. Más datos = mejor generalización.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Práctica Taller -->
+        <section id="practica" class="section hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 mb-8">
+                <h2 class="text-3xl font-bold mb-6 text-primary">Práctica - Taller</h2>
+                
+                <div class="space-y-6">
+                    <div class="bg-blue-50 dark:bg-blue-900/30 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-blue-800 dark:text-blue-300">Ejercicios Prácticos</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="border-l-4 border-blue-500 pl-4">
+                                <h4 class="font-semibold mb-2">1. Define el concepto de Machine Learning</h4>
+                                <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                    <p class="text-sm mb-2"><strong>Tu respuesta:</strong></p>
+                                    <textarea class="w-full p-3 border rounded-lg dark:bg-gray-600 dark:border-gray-500 text-base" rows="3" placeholder="Escribe tu definición aquí..."></textarea>
+                                    <details class="mt-2">
+                                        <summary class="cursor-pointer text-green-600 hover:text-green-700 text-sm">Ver respuesta modelo</summary>
+                                        <div class="bg-green-50 dark:bg-green-900/30 p-3 rounded mt-2 border-l-4 border-green-500">
+                                            <p class="text-sm">
+                                                Machine Learning es una rama de la inteligencia artificial que permite a las computadoras 
+                                                aprender automáticamente y mejorar su rendimiento en una tarea específica a través de la 
+                                                experiencia, sin ser programadas explícitamente para cada situación. Utiliza algoritmos 
+                                                que pueden identificar patrones en los datos y hacer predicciones o tomar decisiones basadas 
+                                                en esos patrones.
+                                            </p>
+                                        </div>
+                                    </details>
+                                </div>
+                            </div>
+
+                            <div class="border-l-4 border-green-500 pl-4">
+                                <h4 class="font-semibold mb-2">2. Define las librerías Scikit-Learn y PyTorch</h4>
+                                <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                    <p class="text-sm mb-2"><strong>Scikit-Learn:</strong></p>
+                                    <textarea class="w-full p-3 border rounded-lg dark:bg-gray-600 dark:border-gray-500 text-base mb-3" rows="2" placeholder="Define Scikit-Learn..."></textarea>
+                                    
+                                    <p class="text-sm mb-2"><strong>PyTorch:</strong></p>
+                                    <textarea class="w-full p-3 border rounded-lg dark:bg-gray-600 dark:border-gray-500 text-base" rows="2" placeholder="Define PyTorch..."></textarea>
+                                    
+                                    <details class="mt-2">
+                                        <summary class="cursor-pointer text-green-600 hover:text-green-700 text-sm">Ver respuestas modelo</summary>
+                                        <div class="bg-green-50 dark:bg-green-900/30 p-3 rounded mt-2 border-l-4 border-green-500">
+                                            <p class="text-sm mb-3">
+                                                <strong>Scikit-Learn:</strong> Es una librería de Python de código abierto que proporciona 
+                                                herramientas simples y eficientes para análisis de datos y machine learning. Incluye 
+                                                algoritmos clásicos de clasificación, regresión, clustering y reducción de dimensionalidad, 
+                                                con una API consistente y fácil de usar.
+                                            </p>
+                                            <p class="text-sm">
+                                                <strong>PyTorch:</strong> Es una librería de Python para computación científica y aprendizaje 
+                                                profundo que proporciona tensores con aceleración GPU y un sistema de diferenciación automática. 
+                                                Es especialmente popular para investigación en deep learning debido a su flexibilidad y 
+                                                gráficos computacionales dinámicos.
+                                            </p>
+                                        </div>
+                                    </details>
+                                </div>
+                            </div>
+
+                            <div class="border-l-4 border-purple-500 pl-4">
+                                <h4 class="font-semibold mb-2">3. Identifica principales aplicaciones</h4>
+                                <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                    <p class="text-sm mb-2"><strong>Lista 5 aplicaciones de ML que uses en tu vida diaria:</strong></p>
+                                    <div class="space-y-2">
+                                        <input type="text" class="w-full p-2 border rounded dark:bg-gray-600 dark:border-gray-500 text-base" placeholder="1. Aplicación...">
+                                        <input type="text" class="w-full p-2 border rounded dark:bg-gray-600 dark:border-gray-500 text-base" placeholder="2. Aplicación...">
+                                        <input type="text" class="w-full p-2 border rounded dark:bg-gray-600 dark:border-gray-500 text-base" placeholder="3. Aplicación...">
+                                        <input type="text" class="w-full p-2 border rounded dark:bg-gray-600 dark:border-gray-500 text-base" placeholder="4. Aplicación...">
+                                        <input type="text" class="w-full p-2 border rounded dark:bg-gray-600 dark:border-gray-500 text-base" placeholder="5. Aplicación...">
+                                    </div>
+                                    
+                                    <details class="mt-3">
+                                        <summary class="cursor-pointer text-green-600 hover:text-green-700 text-sm">Ver ejemplos</summary>
+                                        <div class="bg-green-50 dark:bg-green-900/30 p-3 rounded mt-2 border-l-4 border-green-500">
+                                            <ul class="text-sm space-y-1">
+                                                <li>1. <strong>Recomendaciones de Netflix/Spotify:</strong> Qué películas o música te gustarán</li>
+                                                <li>2. <strong>Mapas y navegación:</strong> Google Maps calculando la ruta más rápida</li>
+                                                <li>3. <strong>Redes sociales:</strong> Facebook decidiendo qué posts mostrarte primero</li>
+                                                <li>4. <strong>Asistentes virtuales:</strong> Siri, Alexa entendiendo tu voz</li>
+                                                <li>5. <strong>E-commerce:</strong> Amazon sugiriendo productos que podrías comprar</li>
+                                            </ul>
+                                        </div>
+                                    </details>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Caso Práctico -->
+        <section id="caso" class="section hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 mb-8">
+                <h2 class="text-3xl font-bold mb-6 text-primary">Caso Práctico: Sistema de Recomendación Simple</h2>
+                
+                <div class="space-y-6">
+                    <div class="bg-yellow-50 dark:bg-yellow-900/30 p-6 rounded-lg border-l-4 border-yellow-500">
+                        <h3 class="text-xl font-semibold mb-4 text-yellow-800 dark:text-yellow-300">📋 Problema</h3>
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">
+                            Una tienda online quiere implementar un sistema básico de recomendación de productos. 
+                            Tienen datos de compras de clientes y quieren predecir qué productos podrían interesar 
+                            a nuevos clientes basándose en las compras de clientes similares.
+                        </p>
+                        
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                            <h4 class="font-semibold mb-2">Datos disponibles:</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• ID del cliente</li>
+                                <li>• Edad del cliente</li>
+                                <li>• Categoría de productos comprados</li>
+                                <li>• Cantidad gastada</li>
+                                <li>• Frecuencia de compra</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50 dark:bg-blue-900/30 p-6 rounded-lg border-l-4 border-blue-500">
+                        <h3 class="text-xl font-semibold mb-4 text-blue-800 dark:text-blue-300">🤔 Tu Tarea</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <p class="font-medium mb-2">1. ¿Qué tipo de problema de ML es este?</p>
+                                <select class="w-full p-2 border rounded dark:bg-gray-600 dark:border-gray-500 text-base" id="tipoProblema">
+                                    <option value="">Selecciona una opción</option>
+                                    <option value="supervisado-clasificacion">Supervisado - Clasificación</option>
+                                    <option value="supervisado-regresion">Supervisado - Regresión</option>
+                                    <option value="no-supervisado-clustering">No Supervisado - Clustering</option>
+                                    <option value="no-supervisado-reduccion">No Supervisado - Reducción de dimensionalidad</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <p class="font-medium mb-2">2. ¿Qué librería usarías y por qué?</p>
+                                <select class="w-full p-2 border rounded dark:bg-gray-600 dark:border-gray-500 text-base mb-2" id="libreria">
+                                    <option value="">Selecciona una opción</option>
+                                    <option value="sklearn">Scikit-Learn</option>
+                                    <option value="pytorch">PyTorch</option>
+                                </select>
+                                <textarea class="w-full p-3 border rounded-lg dark:bg-gray-600 dark:border-gray-500 text-base" rows="2" placeholder="Explica tu elección..."></textarea>
+                            </div>
+                            
+                            <div>
+                                <p class="font-medium mb-2">3. Describe los pasos principales del proceso:</p>
+                                <textarea class="w-full p-3 border rounded-lg dark:bg-gray-600 dark:border-gray-500 text-base" rows="4" placeholder="1. Paso 1...&#10;2. Paso 2...&#10;3. Paso 3..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <button onclick="mostrarSolucion()" class="mt-4 bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg transition-colors">
+                            Ver Solución Completa
+                        </button>
+                    </div>
+
+                    <div id="solucion" class="hidden bg-green-50 dark:bg-green-900/30 p-6 rounded-lg border-l-4 border-green-500">
+                        <h3 class="text-xl font-semibold mb-4 text-green-800 dark:text-green-300">✅ Solución</h3>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold mb-2">1. Tipo de problema:</h4>
+                                <p class="text-sm bg-white dark:bg-gray-700 p-3 rounded">
+                                    <strong>No Supervisado - Clustering</strong><br>
+                                    Es clustering porque queremos agrupar clientes con comportamientos similares sin tener 
+                                    etiquetas predefinidas. No sabemos previamente qué grupos de clientes existen.
+                                </p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold mb-2">2. Librería recomendada:</h4>
+                                <p class="text-sm bg-white dark:bg-gray-700 p-3 rounded">
+                                    <strong>Scikit-Learn</strong><br>
+                                    Para este problema básico de clustering, Scikit-Learn es ideal porque:
+                                    • Tiene algoritmos como K-Means fáciles de implementar
+                                    • Es perfecto para datos tabulares
+                                    • No necesitamos la complejidad de redes neuronales
+                                </p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold mb-2">3. Implementación paso a paso:</h4>
+                                <div class="code-block">
+                                    <pre><code class="language-python"># Paso 1: Importar librerías
+import pandas as pd
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+import matplotlib.pyplot as plt
+
+# Paso 2: Cargar y preparar datos
+datos = pd.read_csv('clientes.csv')
+features = ['edad', 'gasto_total', 'frecuencia_compra']
+X = datos[features]
+
+# Paso 3: Normalizar datos
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# Paso 4: Aplicar clustering
+kmeans = KMeans(n_clusters=3, random_state=42)
+clusters = kmeans.fit_predict(X_scaled)
+
+# Paso 5: Analizar resultados
+datos['cluster'] = clusters
+print(datos.groupby('cluster').mean())
+
+# Paso 6: Hacer recomendaciones
+def recomendar_productos(cliente_nuevo):
+    # Encontrar cluster del cliente
+    cluster_cliente = kmeans.predict([cliente_nuevo])[0]
+    
+    # Productos populares en ese cluster
+    productos_cluster = datos[datos['cluster'] == cluster_cliente]
+    return productos_cluster['producto_favorito'].value_counts().head(3)
+</code></pre>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold mb-2">4. Proceso completo:</h4>
+                                <ol class="list-decimal list-inside text-sm space-y-1 bg-white dark:bg-gray-700 p-3 rounded">
+                                    <li><strong>Recolección de datos:</strong> Obtener datos históricos de clientes</li>
+                                    <li><strong>Limpieza:</strong> Eliminar datos faltantes o inconsistentes</li>
+                                    <li><strong>Normalización:</strong> Escalar variables para que tengan igual importancia</li>
+                                    <li><strong>Clustering:</strong> Agrupar clientes similares usando K-Means</li>
+                                    <li><strong>Análisis:</strong> Interpretar qué caracteriza a cada grupo</li>
+                                    <li><strong>Recomendación:</strong> Para un cliente nuevo, encontrar su grupo y recomendar productos populares en ese grupo</li>
+                                    <li><strong>Evaluación:</strong> Medir si las recomendaciones mejoran las ventas</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-lg font-semibold">
+                INSTRUCTOR: GUNAR CASTRO IÑIGO - 2025
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode detection
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Navigation functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.add('hidden'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            // Update navigation buttons
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('bg-primary');
+                btn.classList.add('bg-gray-600');
+            });
+            
+            // Highlight active button
+            event.target.classList.remove('bg-gray-600');
+            event.target.classList.add('bg-primary');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Show solution function
+        function mostrarSolucion() {
+            document.getElementById('solucion').classList.remove('hidden');
+            event.target.style.display = 'none';
+        }
+
+        // Initialize syntax highlighting
+        document.addEventListener('DOMContentLoaded', (event) => {
+            hljs.highlightAll();
+        });
+    </script>
+</body>
+</html>
